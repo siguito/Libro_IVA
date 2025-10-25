@@ -1,0 +1,38 @@
+<odoo>
+  <record id="view_iva_export_wizard" model="ir.ui.view">
+    <field name="name">l10n.ar.iva.export.wizard.form</field>
+    <field name="model">l10n.ar.iva.export.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Exportar IVA Digital">
+        <group>
+          <field name="company_id"/>
+          <field name="kind"/>
+          <field name="date_from"/>
+          <field name="date_to"/>
+          <field name="delimiter"/>
+          <field name="decimal_sep"/>
+          <field name="date_fmt"/>
+          <field name="doc_type_map" widget="text"/>
+          <field name="trim_whitespaces"/>
+        </group>
+        <group string="Prorrateo">
+          <field name="apply_prorrateo"/>
+          <field name="prorrateo_mode"/>
+          <field name="prorrateo_coef"/>
+          <field name="prorrateo_base"/>
+        </group>
+        <group string="Descarga">
+          <field name="file_name" invisible="1"/>
+          <field name="file_data" filename="file_name" widget="binary"/>
+          <field name="file_name_zip" invisible="1"/>
+          <field name="file_data_zip" filename="file_name_zip" widget="binary"/>
+        </group>
+        <footer>
+          <button name="action_export_txt_zip" type="object" string="Exportar TXT (ZIP)" class="btn-primary"/>
+          <button name="action_export_xlsx" type="object" string="Exportar XLSX"/>
+          <button string="Cerrar" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

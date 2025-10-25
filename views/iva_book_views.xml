@@ -1,0 +1,73 @@
+<odoo>
+  <record id="view_iva_book_list" model="ir.ui.view">
+    <field name="name">l10n.ar.iva.book.list</field>
+    <field name="model">l10n.ar.iva.book</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="company_id"/>
+        <field name="date_from"/>
+        <field name="date_to"/>
+        <field name="kind"/>
+        <field name="move_count"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_iva_book_form" model="ir.ui.view">
+    <field name="name">l10n.ar.iva.book.form</field>
+    <field name="model">l10n.ar.iva.book</field>
+    <field name="arch" type="xml">
+      <form string="Libro IVA">
+        <header>
+          <button name="action_compute" string="Calcular" type="object" class="btn-primary"/>
+          <button name="action_reset" string="Reiniciar" type="object"/>
+          <button name="action_export_xlsx" string="Exportar XLSX" type="object"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="company_id"/>
+            <field name="kind"/>
+            <field name="date_from"/>
+            <field name="date_to"/>
+            <field name="include_receipts"/>
+            <field name="journal_ids" widget="many2many_tags" domain="[('company_id','=',company_id)]" context="{'default_company_id': company_id}"/>
+            <field name="state" readonly="1"/>
+          </group>
+          <notebook>
+            <page string="Líneas">
+              <field name="line_ids">
+                <list editable="bottom">
+                  <field name="date"/>
+                  <field name="move_id"/>
+                  <field name="partner_id"/>
+                  <field name="partner_vat"/>
+                  <field name="partner_responsibility"/>
+                  <field name="doc_type_code"/>
+                  <field name="pos_number"/>
+                  <field name="doc_number"/>
+                  <field name="amount_total"/>
+                  <field name="amount_exempt"/>
+                  <field name="amount_untaxed"/>
+                  <field name="amount_tax"/>
+                  <field name="amount_other_taxes"/>
+                  <field name="aliquots_json" widget="text"/>
+                </list>
+              </field>
+            </page>
+            <page string="Totales">
+              <group>
+                <field name="sum_total"/>
+                <field name="sum_exempt"/>
+                <field name="sum_untaxed"/>
+                <field name="sum_tax"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

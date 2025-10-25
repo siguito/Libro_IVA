@@ -1,0 +1,21 @@
+<odoo>
+  <menuitem id="menu_l10n_ar_iva_root" name="IVA (AR)" sequence="70"/>
+  <menuitem id="menu_l10n_ar_iva_books" name="Libros IVA" parent="menu_l10n_ar_iva_root" sequence="10"/>
+  <menuitem id="menu_l10n_ar_iva_reports" name="Reportes/Exportación" parent="menu_l10n_ar_iva_root" sequence="20"/>
+
+  <record id="action_iva_book" model="ir.actions.act_window">
+    <field name="name">Libros IVA</field>
+    <field name="res_model">l10n.ar.iva.book</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_action_iva_book" parent="menu_l10n_ar_iva_books" action="action_iva_book"/>
+
+  <record id="action_iva_export_wizard" model="ir.actions.act_window">
+    <field name="name">Exportar IVA Digital</field>
+    <field name="res_model">l10n.ar.iva.export.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+    <field name="context">{'default_kind':'sales'}</field>
+  </record>
+  <menuitem id="menu_action_iva_export" parent="menu_l10n_ar_iva_reports" action="action_iva_export_wizard"/>
+</odoo>

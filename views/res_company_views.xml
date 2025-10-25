@@ -1,0 +1,22 @@
+<odoo>
+  <record id="view_company_form_iva" model="ir.ui.view">
+    <field name="name">res.company.form.iva.digital.arca</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="base.view_company_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="IVA Digital / ARCA">
+          <field name="iva_digital_delimiter"/>
+          <field name="iva_digital_decimal"/>
+          <field name="iva_digital_date_fmt"/>
+          <field name="iva_digital_doc_type_map" placeholder="JSON: {&quot;CUIT&quot;:80, &quot;DNI&quot;:96}"/>
+          <field name="iva_digital_trim_whitespaces"/>
+          <separator string="Prorrateo"/>
+          <field name="prorrateo_iva_mode"/>
+          <field name="prorrateo_manual_coef"/>
+          <field name="prorrateo_base"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

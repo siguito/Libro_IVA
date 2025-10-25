@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iva_book,access_iva_book,model_l10n_ar_iva_book,base.group_user,1,1,1,1
+access_iva_book_line,access_iva_book_line,model_l10n_ar_iva_book_line,base.group_user,1,1,1,1
+access_iva_export_wizard,access_iva_export_wizard,model_l10n_ar_iva_export_wizard,base.group_user,1,1,1,1
+access_iva_export_zip_wizard,l10n.ar.iva.export.zip.wizard,model_l10n_ar_iva_export_zip_wizard,base.group_user,1,1,1,1

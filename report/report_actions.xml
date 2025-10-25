@@ -1,0 +1,8 @@
+<odoo>
+  <report id="action_report_iva_book_xlsx"
+          model="l10n.ar.iva.book"
+          string="Libro IVA XLSX"
+          report_type="xlsx"
+          name="l10n_ar_iva_digital_arca.iva_book_xlsx"
+          file="LibroIVA"/>
+</odoo>
